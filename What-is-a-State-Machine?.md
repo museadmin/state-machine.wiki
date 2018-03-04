@@ -28,7 +28,7 @@ The actions defined in the main loop can be triggered in a number of ways:
 * Event Driven Actions - Triggered in response to an event, typically an incoming message.
 * Initialisation Actions - Set to fire each time the main loop is traversed until they confirm that the system is initialised properly. 
 
-### Initialisation
+### Initialisation Actions
 Here is an example from MUSE where an action to see if all slaves have started up and sent a message back to the master to register the fact that they are waiting for commands:
 
 ```bash
@@ -49,10 +49,29 @@ Here is an example from MUSE where an action to see if all slaves have started u
 
 This is a typical example of an action being handled. When the state machine, (the master) was initialised, it had an action set to launch all of the slaves running on remote servers that were going to be called in the run. The action above checks if they have all sent back a message saying that they are ready to go.
 
-This handler calls the function **m_verify_slaves_registered** which returns **true** if they have all registered. If that's the case, the handler sets its own action flag to **SKIP** `m_write_action "SKIP" "VERIFY_SLAVES_REGISTERED"` so that it doesn't fire again. 
+This handler calls the function **m_verify_slaves_registered** which returns **true** if they have all registered. If that's the case, the handler sets its own action flag to **SKIP** ```m_write_action "SKIP" "VERIFY_SLAVES_REGISTERED"``` so that it doesn't fire again. 
 
-Next it sets the **state** to `m_write_state "TRUE" "SLAVES_REGISTERED"` so that the state of the SM is recorded in case we need to start in recovery mode amongst other reasons. 
+Next it sets the **state** to ```m_write_state "TRUE" "SLAVES_REGISTERED"``` so that the state of the SM is recorded in case we need to start in recovery mode amongst other reasons. 
 
-It then sets an action `m_write_action "ACT" "UPDATE_RUN_SCREEN_FOOT"`. This action updates the screen with the status to show the user that all of the slaves have started successfully and sent in a message to that effect.
+It then sets an action ```m_write_action "ACT" "UPDATE_RUN_SCREEN_FOOT"```. This action updates the screen with the status to show the user that all of the slaves have started successfully and sent in a message to that effect.
 
 The action UPDATE_RUN_SCREEN_FOOT would in turn disable itself each time it fired to ensure that the screen is only updated on request by other event handlers.
+
+### Persistent Actions
+
+An example of a persistent action is one to check if any new messages have appeared in the queue:
+
+```bash
+    #======================================
+    # Check the in_pending dir for msgs and
+    # write to msgs table in db
+    #======================================
+    if m_read_action "CHECK_MSGS"
+    then
+        if m_check_msgs_in_pending
+        then
+            m_write_action "ACT" "PROCESS_MSG_Q"
+            [[ ${M_LOG_LEVEL} == "DEBUG" ]] && m_log_msg "MASTER - MSG's found in in_pending dir" "INFO"
+        fi
+    fi
+```
