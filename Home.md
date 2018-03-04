@@ -60,6 +60,7 @@ All messages received by the action hub are recorded in the control database in 
 
 The fields of interest to a developer of an action pack are:
 
+* action - The name / identifier of the action to perform
 * sender - Who or what sent the message
 * activation - ACT on the message or SKIP it. Typically, ACT.
 * payload - Any information that the action handler requires to handle the event. e.g. Number of passengers / Temperature of the coolant / Generating Capacity / Number of widgets per minute being produced or whatever.
