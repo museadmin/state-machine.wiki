@@ -75,3 +75,29 @@ An example of a persistent action is one to check if any new messages have appea
         fi
     fi
 ```
+
+You can see that this is a persistent action because it never disables itself. Rather it sets the action PROCESS_MSG_Q to fire instead.
+
+### Event Actions
+An example of an event driven action is the action to handle an incoming message informing the master that a non fatal error occurred on a slave.
+
+``` 
+    #======================================
+    # Internal non fatal error in Slave
+    #======================================
+    if m_read_action "HANDLE_NON_FATAL_ERROR"
+    then
+        #======================================
+        # Log the error msg.
+        # Update the report summary
+        #======================================
+        m_get_payload_from_state_machine "HANDLE_NON_FATAL_ERROR" SM_ERR_MSG
+        m_log_msg "MASTER - Non fatal error received. (${SM_ERR_MSG})"  "ERROR"
+        m_write_action "SKIP" "HANDLE_NON_FATAL_ERROR"
+        m_write_state "TRUE" "ERRORS_OCCURRED"
+    fi
+```
+
+This action reads the error message form the payload in the inbound message and writes it to the log. Then sets its own action to SKIP and writes a state of ERRORS_OCCURRED to the state table.
+
+This means that when MUSE shuts down it look at the state ERRORS_OCCURRED and create a summary errors report that contains the error msg etc.
