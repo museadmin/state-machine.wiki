@@ -40,6 +40,7 @@ The source tells the brain that it is our finger trapped in the door, not our no
 ## Message format:
 All messages received by the action hub are recorded in the control database in the messages table:
 
+```
   CREATE TABLE messages (   
     id CHAR PRIMARY KEY,   
     sender CHAR NOT NULL,        -- Hostname of sender   
@@ -51,3 +52,4 @@ All messages received by the action hub are recorded in the control database in 
     direction CHAR DEFAULT 'in', -- In or outbound msg   
     processed INTEGER DEFAULT 0  -– Has the message been processed
   );
+```
