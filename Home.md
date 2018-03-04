@@ -39,6 +39,8 @@ Although the state-machine Gem is designed to be a generic stand alone component
 * The Hub is designed to provide a single event handling mechanism for widely differing – _or not_ – inputs.
 * The Hub is generic, with its functionality being extended by the addition of “Action Packs” that follow the same simple design. 
 
+So in the context of the model introduced above, the action packs are the transducers that do the sensing, while the messages are the nerve impulses.
+
 ## Message format:
 All messages received by the action hub are recorded in the control database in the messages table:
 
