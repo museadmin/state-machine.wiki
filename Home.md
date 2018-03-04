@@ -2,7 +2,7 @@
 
 # Introduction
 
-The state-machine Gem is a general purpose state machine implemented in such a way as to be easily extensible by the addition of "Action Packs" that tailor it to handle different requirements.
+The state-machine Gem is a general purpose state machine implemented in such a way as to be easily extensible by the addition of "Action Packs" that tailor it to handle different requirements. When referring to the state-machine processing events, it will be referred to as an Action hub.
 
 The intention is to provide a mechanism for linking together – and handling events in – widely different systems / applications. It is intended in a way to provide the same function as the brain. Not that it is another AI project, but in the sense that it links together a wide variety of sensory inputs and uses a common messaging framework to implement event handling for them.
 
@@ -53,3 +53,11 @@ All messages received by the action hub are recorded in the control database in 
     processed INTEGER DEFAULT 0  -– Has the message been processed
   );
 ```
+
+The fields of interest to a developer of an action pack are:
+
+* sender - Who or what sent the message
+* activation - ACT on the message or SKIP it. Typically, ACT.
+* payload - Any information that the action handler requires to handle the event. e.g. Number of passengers / Temperature of the coolant / Generating Capacity / Number of widgets per minute being produced or whatever.
+
+Once a message had been process it would generally be marked as such so that it isn't processed twice for the same event. Optionally, the sender can also request an acknowledgement, ACK, be sent.
