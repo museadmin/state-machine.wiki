@@ -28,7 +28,7 @@ Each impulse carries:
 * Source
 * Payload
 
-The source tells the brain that it is our finger trapped in the door, not our nose. While the payload carries information, such as the intensity of the pressure the door is exerting on the finger. The brain then translates this information into a message about pain and sends that information to the part of the brain that will handle freeing our finger.
+The source tells the brain that it is our finger trapped in the door, not our nose. While the payload carries information, such as the intensity of the pressure the door is exerting on the finger. The brain then translates this information into a message about pain and sends that information to the part of the brain that will handle freeing our finger and sobbing uncontrollably.
 
 # The Action Hub - Borrowing from the nervous system
 
