@@ -32,6 +32,8 @@ The source tells the brain that it is our finger trapped in the door, not our no
 
 # The Action Hub - Borrowing from the nervous system
 
+Although the state-machine Gem is designed to be a generic stand alone component, it is used here to implement event handlers for widely disparate systems. As such it will from here on be referred to as an "Action Hub".
+
 * The Action Hub is not AI
 * It sits at the center of a network of incoming signals that all share the same format, just like the brain does at the center of the nervous system.
 * The Hub is designed to provide a single event handling mechanism for widely differing – _or not_ – inputs.
