@@ -9,4 +9,13 @@ Much the way the operating system you are using now does. Your OS is sitting in 
 If you are familiar with defining event handlers in high level languages like Java and C++ you will know that under the hood, your code is being inserted into just such an infinite loop. 
 
 ## Advantages
-You can't beat a good state machine for implementing  
+You can't beat a good state machine for implementing event driven code in a procedural language. As such is it widely implemented in micro-controller based systems, often driven by low level interrupt handlers that set variables (action flags) in a SM loop.
+
+## Disadvantages
+If you follow the link to the master in the MUSE project above, and search the page for the string **if m_read_action**, you will see that 33 conditional statements form the backbone of the event handling methods implemented in the automation harness it is implementing.
+
+Each conditional statement checks to see if a specific event has happened and if so, actions the handler.
+
+This is fine when your developing a one off project like MUSE, but cumbersome if you then want to implement another and have to create yet another main control loop for it. 
+
+While MUSe was implemented using multiple reusable support libraries, the main control loop itself is cumbersome and customised to the specific project. 
