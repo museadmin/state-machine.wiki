@@ -26,9 +26,9 @@ This Ruby version of a State Machine implements the action handlers as plugin mo
 
 The actions defined in the main loop can be triggered in a number of ways:
 
-* Persistent Actions - Always true, they perform housekeeping chores like looking for new messages in the queue.
-* Event Driven Actions - Triggered in response to an event, typically an incoming message.
-* Initialisation Actions - Set to fire each time the main loop is traversed until they confirm that the system is initialised properly. 
+* **Persistent Actions** - Always true, they perform housekeeping chores like looking for new messages in the queue.
+* **Event Driven Actions** - Triggered in response to an event, typically an incoming message.
+* **Initialisation Actions** - Set to fire each time the main loop is traversed until they confirm that the system is initialised properly. Typically they inhibit the firing of persistent actions until the STATE of the SM is READY_TO_RUN.
 
 ### Initialisation Actions
 Here is an example from MUSE of an action to see if all slaves have started up and sent a message back to the master requesting it registers the fact that they are now running and waiting for commands:
