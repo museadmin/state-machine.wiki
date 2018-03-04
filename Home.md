@@ -12,19 +12,43 @@ The senses are sensed via transducers and converted into messages – nerve impu
 
 ## The Ear:
 
-An array of hairs of different lengths and so vibrate at given frequencies, are connected to nerves. The frequency is heard, and the nerve attached to that hair fires an impulse that is routed to the part of the brain that handles sound.
+An array of hairs of different lengths vibrate at given frequencies and are connected to nerves. When the frequency is heard, the nerve attached to that hair fires an impulse that is routed to the part of the brain that handles sound.
 
 ## Touch:
 
 Somatosensory system converts pressure, vibration, heat, pain etc. into the same kind of nerve impulses.
 
-Whether or not a given impulse is perceived as sound or touch is decided by the routing mechanism that ensures that a sound impulse is received by the parts of the brain that process sound, while touch is routed to the section of the brain that deals with that specific sensory input. E.g it came form a finger tip or a toe.
+Whether or not a given impulse is perceived as sound or touch is decided by the routing mechanism that ensures that a sound impulse is received by the parts of the brain that process sound, while touch is routed to the section of the brain that deals with that specific sensory input. E.g it came from a finger tip or a toe.
 
-Synesthesia: It is hypothesised that we are all born able to taste sounds and hear smells etc. because we have random wiring in our brain that atrophies over time. Leaving us with an ‘agreed’ set of senses.
+## Synesthesia: 
+It is hypothesised that we are all born able to taste sounds and hear smells etc. because we have random wiring in our brain that atrophies over time. Leaving us with an ‘agreed’ set of senses.
+
+## Context:
+Each impulse carries:
+* Source
+* Payload
+
+The source tells the brain that it is our finger trapped in the door, not our nose. While the payload carries information, such as the intensity of the pressure the door is exerting on the finger. The brain then translates this information into a message about pain and sends that information to the part of the brain that will handle freeing our finger.
 
 # The Action Hub - Borrowing from the nervous system
 
 * The Action Hub is not AI
 * It sits at the center of a network of incoming signals that all share the same format, just like the brain does at the center of the nervous system.
-* The Hub is designed to provide a single event handler for widely differing – or not – inputs.
+* The Hub is designed to provide a single event handling mechanism for widely differing – _or not_ – inputs.
 * The Hub is generic, with its functionality being extended by the addition of “Action Packs” that follow the same simple design. 
+
+## Message format:
+All messages received by the action hub are recorded in the control database in the messages table:
+
+`CREATE TABLE messages (   
+    id CHAR PRIMARY KEY,   
+    sender CHAR NOT NULL,        -- Hostname of sender   
+    action CHAR NOT NULL,        -- The action to perform   
+    activation CHAR DEFAULT 0,   -- Act on or Skip the action   
+    payload CHAR,                -- Optional payload   
+    ack INTEGER DEFAULT 0,       -- ack sent   
+    date_time CHAR NOT NULL,     -- Time sent   
+    direction CHAR DEFAULT 'in', -- In or outbound msg   
+    processed INTEGER DEFAULT 0  -– Has the message been processed
+);
+`
