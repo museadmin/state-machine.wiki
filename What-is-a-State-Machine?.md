@@ -22,7 +22,7 @@ While MUSe was implemented using multiple reusable support libraries, the main c
 
 This Ruby version of a State Machine implements the action handlers as plugin modules that can be included as Ruby Gems. Thereby creating a simple, clean, and easily customisable implementation.
 
-## State Machine Methodology as Implemented in MUSE the Automation Harness
+## State Machine Methodology as Implemented in the MUSE Automation Harness
 
 The actions defined in the main loop can be triggered in a number of ways:
 
