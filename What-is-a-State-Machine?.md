@@ -29,7 +29,7 @@ The actions defined in the main loop can be triggered in a number of ways:
 * Initialisation Actions - Set to fire each time the main loop is traversed until they confirm that the system is initialised properly. 
 
 ### Initialisation Actions
-Here is an example from MUSE where an action to see if all slaves have started up and sent a message back to the master to register the fact that they are waiting for commands:
+Here is an example from MUSE of an action to see if all slaves have started up and sent a message back to the master requesting it registers the fact that they are now running and waiting for commands:
 
 ```bash
     #======================================
