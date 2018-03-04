@@ -111,6 +111,6 @@ An example of an event driven action is the action to handle an incoming message
     fi
 ```
 
-This action reads the error message form the payload in the inbound message and writes it to the log. Then sets its own action to SKIP and writes a state of ERRORS_OCCURRED to the state table.
+This action reads the error message from the payload in the inbound message and writes it to the log. Then sets its own action to SKIP and writes a state of ERRORS_OCCURRED to the state table.
 
-This means that when MUSE shuts down it look at the state ERRORS_OCCURRED and create a summary errors report that contains the error msg etc.
+This means that when MUSE shuts down it sees the state ERRORS_OCCURRED and creates a summary errors report that contains the error msg/s etc.
