@@ -46,3 +46,13 @@ Here is an example from MUSE where an action to see if all slaves have started u
         fi
     fi
 ```
+
+This is a good example of an action being handled. When the state machine, (the master) was initialised, it had an action set to launch all of the slaves running on remote servers that were going to be Calle din the run. The action above checks if they have all sent back a message saying that they are ready to go.
+
+This handler calls the function **m_verify_slaves_registered** which returns **true** if they have all registered. If that's the case, the handler sets its own action flag to **SKIP** `m_write_action "SKIP" "VERIFY_SLAVES_REGISTERED"` so that it doesn't fire again. 
+
+Next it sets the **state** to `m_write_state "TRUE" "SLAVES_REGISTERED"` so that the state of the SM is recorded in case we need to start in recovery mode amongst other reasons. 
+
+It then sets an action `m_write_action "ACT" "UPDATE_RUN_SCREEN_FOOT"`. This action updates the screen with the status to show the user that all of the slaves have started successfully and sent in a message to that effect.
+
+The action UPDATE_RUN_SCREEN_FOOT would in turn disable itself each time it fired to ensure that the screen is only updated on request by other event handlers.
