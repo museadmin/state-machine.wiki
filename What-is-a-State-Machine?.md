@@ -63,7 +63,8 @@ m_write_state "TRUE" "SLAVES_REGISTERED"
 so that the state of the SM is recorded in case we need to start in recovery mode amongst other reasons. 
 
 It then sets an action 
-```m_write_action "ACT" "UPDATE_RUN_SCREEN_FOOT"
+```
+m_write_action "ACT" "UPDATE_RUN_SCREEN_FOOT"
 ``` 
 This action updates the screen with the status to show the user that all of the slaves have started successfully and sent in a message to that effect.
 
